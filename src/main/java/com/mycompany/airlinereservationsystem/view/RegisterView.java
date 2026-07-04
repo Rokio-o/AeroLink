@@ -1,4 +1,5 @@
 package com.mycompany.airlinereservationsystem.view;
+import com.mycompany.airlinereservationsystem.controller.LoginController;
 import com.mycompany.airlinereservationsystem.controller.RegisterController;
 
 import javax.swing.*;
@@ -16,13 +17,18 @@ public class RegisterView extends JFrame {
         public JLabel addressLabel  = new JLabel ("Address");
         public JLabel contactNumLabel  = new JLabel ("Contact Number");
         public JLabel emailLabel  = new JLabel ("Email Address");
+        public JLabel usernameLabel = new JLabel ("Username");
+        public JLabel passwordLabel = new JLabel("Password");
         public JButton registerButton = new JButton("Register");
         public JButton resetButton = new JButton("Reset");
         public JButton backButton = new JButton ("Back");
+        public JButton showButton = new JButton("Show");
         public JTextField nameField = new JTextField();
         public JTextField ageField= new JTextField();
         public JTextField contactNumTextField = new JTextField();
         public JTextField emailTextField = new JTextField();
+        public JTextField usernameTextField = new JTextField();
+        public JPasswordField passwordTextField = new JPasswordField();
         public String[] months = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
         public String[] days = new String [31];
         public String [] years = new String [200];
@@ -38,12 +44,13 @@ public class RegisterView extends JFrame {
     
     public RegisterView() {
         // Frame general properties
-        setSize(680, 700);
+        setSize(680, 780);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("Create an Account");
         setLayout(null);
         getContentPane().setBackground(Color.WHITE);
+        setResizable(false);
         
         // Create an account title and description
         createTitle.setFont(new Font("Roboto", Font.BOLD, 28));
@@ -113,16 +120,18 @@ public class RegisterView extends JFrame {
          
          maleRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          maleRButton.setBackground(Color.WHITE);
-         
          maleRButton.setBounds(60, 350, 100, 20);
+         maleRButton.setActionCommand("Male");
          
          femaleRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          femaleRButton.setBackground(Color.WHITE);
          femaleRButton.setBounds(240, 350, 100, 20);
+         femaleRButton.setActionCommand("Female");
          
          otherRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          otherRButton.setBackground(Color.WHITE);
          otherRButton.setBounds(420, 350, 100, 20);
+         otherRButton.setActionCommand("Other");
          
         // Address
         addressLabel.setFont(new Font("Roboto", Font.BOLD, 16));
@@ -147,8 +156,30 @@ public class RegisterView extends JFrame {
         emailTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
         emailTextField.setBounds(350, 510, 250, 40);
         
+        // Username 
+        usernameLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+        usernameLabel.setBounds(60, 560, 150, 40);
+
+        usernameTextField.setFont(new Font("Roboto", Font.BOLD, 16));
+        usernameTextField.setBounds(60, 600, 250, 40);
+
+        // Password
+        passwordLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+        passwordLabel.setBounds(350, 570, 150, 20);
+
+        passwordTextField.setFont(new Font("Roboto", Font.BOLD, 16));
+        passwordTextField.setBounds(350, 600, 180, 40);
+
+        // Password show button
+        showButton.setBounds(530, 600, 70, 40);
+        showButton.setForeground(new Color(28, 28, 28));
+        showButton.setBackground(Color.white);
+        showButton.setFont((new Font("Roboto", Font.PLAIN, 14)));
+        showButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        showButton.setFocusable(false);
+
         // Register button
-        registerButton.setBounds(60, 580, 100, 40);
+        registerButton.setBounds(60, 670, 100, 40);
         registerButton.setBackground(new Color(37, 159, 222));
         registerButton.setForeground(Color.WHITE);
         registerButton.setFont(new Font("Robto", Font.BOLD, 16));
@@ -156,7 +187,7 @@ public class RegisterView extends JFrame {
         registerButton.setFocusable(false);
         
         // Reset button
-        resetButton.setBounds(180, 580, 100, 40);
+        resetButton.setBounds(180, 670, 100, 40);
         resetButton.setBackground(Color.WHITE);
         resetButton.setFont(new Font("Robto", Font.BOLD, 16));
         resetButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -164,7 +195,7 @@ public class RegisterView extends JFrame {
         resetButton.setForeground(Color.BLACK);
         
         // Back button
-        backButton.setBounds(500, 580, 100, 40);
+        backButton.setBounds(500, 670, 100, 40);
         backButton.setBackground(Color.WHITE);
         backButton.setFont(new Font("Robto", Font.BOLD, 16));
         backButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -195,6 +226,11 @@ public class RegisterView extends JFrame {
         add(registerButton);
         add(resetButton);
         add(backButton);
+        add(usernameLabel);
+        add(usernameTextField);
+        add(passwordLabel);
+        add(passwordTextField);
+        add(showButton);
        
         setVisible(true);
         

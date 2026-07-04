@@ -8,8 +8,6 @@ import com.mycompany.airlinereservationsystem.controller.RegisterController;
 public class Runner {
     public static void main (String[] args) {
             RegisterView register = new RegisterView();
-            new RegisterController(register);
-
     }
 
 }

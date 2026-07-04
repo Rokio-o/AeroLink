@@ -28,6 +28,9 @@ public class LoginController {
 
                 if (model.validateCredentials(username, password)) {
                     JOptionPane.showMessageDialog(view, "Login Successful");
+                    
+                    // Opening the main menu
+
                 } else {
                     JOptionPane.showMessageDialog(view, "Invalid username or password");
                 }
@@ -66,7 +69,7 @@ public class LoginController {
     public void navigateRegisterView() {
         view.dispose();
         
-        RegisterView register= new RegisterView();
+        RegisterView register = new RegisterView();
         new RegisterController(register);
         register.setVisible(true);
     }

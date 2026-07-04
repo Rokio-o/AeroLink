@@ -29,6 +29,7 @@ public class LoginView extends JFrame{
     setTitle("Login to AeroLink");
     setLocationRelativeTo(null);
     setLayout(new BorderLayout());
+    setResizable(false);
     
     // Right panel properties
     rightPanel.setLayout(null);
@@ -115,7 +116,7 @@ private void setupRightPanel() {
         // Method for left panel
         public void setupLeftPanel() {
         // Logo
-        ImageIcon logoImage = new ImageIcon("C:\\Users\\cess\\Downloads\\AeroLinkImages\\AeroLInkLogo.png");
+        ImageIcon logoImage = new ImageIcon("C:\\Users\\cess\\Desktop\\Projects\\Aerolink\\images\\aerolink-logo.png");
         Image scaledImage = logoImage.getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
         JLabel logoImageLabel = new JLabel(new ImageIcon(scaledImage));
         logoImageLabel.setBounds(130, 100, 300, 300);
