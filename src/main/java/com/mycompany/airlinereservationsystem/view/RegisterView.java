@@ -1,6 +1,4 @@
 package com.mycompany.airlinereservationsystem.view;
-import com.mycompany.airlinereservationsystem.controller.LoginController;
-import com.mycompany.airlinereservationsystem.controller.RegisterController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,19 +14,22 @@ public class RegisterView extends JFrame {
         public JLabel genderLabel  = new JLabel ("Gender");
         public JLabel addressLabel  = new JLabel ("Address");
         public JLabel contactNumLabel  = new JLabel ("Contact Number");
+        public JLabel usernameLabel = new JLabel("Username");
         public JLabel emailLabel  = new JLabel ("Email Address");
-        public JLabel usernameLabel = new JLabel ("Username");
         public JLabel passwordLabel = new JLabel("Password");
+        public JLabel confirmPasswordLabel = new JLabel("Confirm Password");
         public JButton registerButton = new JButton("Register");
         public JButton resetButton = new JButton("Reset");
         public JButton backButton = new JButton ("Back");
         public JButton showButton = new JButton("Show");
+        public JButton showConfirmButton = new JButton("Show");
         public JTextField nameField = new JTextField();
         public JTextField ageField= new JTextField();
         public JTextField contactNumTextField = new JTextField();
-        public JTextField emailTextField = new JTextField();
         public JTextField usernameTextField = new JTextField();
+        public JTextField emailTextField = new JTextField();
         public JPasswordField passwordTextField = new JPasswordField();
+        public JPasswordField confirmPasswordTextField = new JPasswordField();
         public String[] months = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
         public String[] days = new String [31];
         public String [] years = new String [200];
@@ -43,38 +44,55 @@ public class RegisterView extends JFrame {
           
     
     public RegisterView() {
-        // Frame general properties
-        setSize(680, 780);
+        // Frame general properties - large fixed size
+        setSize(800, 940);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("Create an Account");
         setLayout(null);
         getContentPane().setBackground(Color.WHITE);
-        setResizable(false);
+        setResizable(true);
         
-        // Create an account title and description
-        createTitle.setFont(new Font("Roboto", Font.BOLD, 28));
+        // Create an account title and description - centered
+        createTitle.setFont(new Font("Roboto", Font.BOLD, 32));
         createTitle.setForeground(new Color(37, 159, 222));
-        createTitle.setBounds(220, 40, 300, 40);
-        
-        createDesc.setFont(new Font("Roboto", Font.BOLD, 15));
-        createDesc.setForeground(Color.BLACK);
-        createDesc.setBounds(230, 85, 250, 20);
-        
-        // Name
+        createTitle.setBounds(250, 30, 300, 50);
+
+        createDesc.setFont(new Font("Roboto", Font.PLAIN, 16));
+        createDesc.setForeground(Color.GRAY);
+        createDesc.setBounds(290, 80, 300, 30);
+
+        // Name - first field
         nameLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        nameLabel.setBounds(60, 150, 300, 20);
-        
-        nameField.setBounds(60, 180, 350, 40);
+        nameLabel.setBounds(150, 130, 500, 25);
+
+        nameField.setBounds(150, 155, 500, 40);
         nameField.setFont(new Font("Roboto", Font.PLAIN, 16));
-        
- 
-        // Age
+        addPlaceholder(nameField, "Enter your full name");
+
+        // Email - second field
+        emailLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+        emailLabel.setBounds(150, 200, 500, 25);
+
+        emailTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        emailTextField.setBounds(150, 225, 500, 40);
+        addPlaceholder(emailTextField, "email@example.com");
+
+        // Contact number - third field
+        contactNumLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+        contactNumLabel.setBounds(150, 270, 500, 25);
+
+        contactNumTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        contactNumTextField.setBounds(150, 295, 240, 40);
+        addPlaceholder(contactNumTextField, "09XXXXXXXXX");
+
+        // Age - fourth field
         ageLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        ageLabel.setBounds(450, 150, 300, 20);
-        
-        ageField.setBounds(450, 180, 150, 40);
+        ageLabel.setBounds(410, 270, 100, 25);
+
+        ageField.setBounds(410, 295, 240, 40);
         ageField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        addPlaceholder(ageField, "Age");
         
         // Birthdate
             // Combo box content
@@ -92,20 +110,18 @@ public class RegisterView extends JFrame {
                 yearsDropdown = new JComboBox<>(years);
                 
         birthdateLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        birthdateLabel.setBounds(60, 230, 200, 20);
-        
+        birthdateLabel.setBounds(150, 340, 150, 25);
+
         monthDropdown.setFont(new Font("Roboto", Font.PLAIN, 16));
-        monthDropdown.setBounds(60, 260, 160, 40);
+        monthDropdown.setBounds(150, 365, 130, 40);
         monthDropdown.setBackground(Color.WHITE);
 
-                
         dayDropdown.setFont(new Font("Roboto", Font.PLAIN, 16));
-        dayDropdown.setBounds(240, 260, 160, 40);
+        dayDropdown.setBounds(290, 365, 80, 40);
         dayDropdown.setBackground(Color.WHITE);
-        
-                
+
         yearsDropdown.setFont(new Font("Roboto", Font.PLAIN, 16));
-        yearsDropdown.setBounds(420, 260, 160, 40);
+        yearsDropdown.setBounds(380, 365, 70, 40);
         yearsDropdown.setBackground(Color.WHITE);
         
         
@@ -116,93 +132,101 @@ public class RegisterView extends JFrame {
             genderGroup.add(otherRButton);
             
          genderLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-         genderLabel.setBounds(60, 320, 100, 20);
-         
+         genderLabel.setBounds(150, 410, 100, 25);
+
          maleRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          maleRButton.setBackground(Color.WHITE);
-         maleRButton.setBounds(60, 350, 100, 20);
+         maleRButton.setBounds(150, 435, 100, 25);
          maleRButton.setActionCommand("Male");
-         
+
          femaleRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          femaleRButton.setBackground(Color.WHITE);
-         femaleRButton.setBounds(240, 350, 100, 20);
+         femaleRButton.setBounds(270, 435, 100, 25);
          femaleRButton.setActionCommand("Female");
-         
+
          otherRButton.setFont(new Font("Roboto", Font.PLAIN, 16));
          otherRButton.setBackground(Color.WHITE);
-         otherRButton.setBounds(420, 350, 100, 20);
+         otherRButton.setBounds(390, 435, 100, 25);
          otherRButton.setActionCommand("Other");
          
         // Address
         addressLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        addressLabel.setBounds(60, 390, 100, 20);
-        
+        addressLabel.setBounds(150, 470, 100, 25);
+
         addressTextArea.setFont(new Font("Roboto", Font.PLAIN, 16));
-        addressTextArea.setBounds(60, 420, 540, 40);
-        addressTextArea.setBorder(new LineBorder(Color.BLACK));
+        addressTextArea.setBounds(150, 495, 500, 50);
+        addressTextArea.setBorder(new LineBorder(Color.LIGHT_GRAY));
         addressTextArea.setBackground(Color.WHITE);
-        
-        // Contact number
-        contactNumLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        contactNumLabel.setBounds(60, 480, 150, 20);
-        
-        contactNumTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
-        contactNumTextField.setBounds(60, 510, 250, 40);
-        
-        // Email address
-        emailLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        emailLabel.setBounds(350, 480, 150, 20);
-        
-        emailTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
-        emailTextField.setBounds(350, 510, 250, 40);
-        
-        // Username 
+        addressTextArea.setLineWrap(true);
+        addressTextArea.setWrapStyleWord(true);
+        addPlaceholder(addressTextArea, "Enter your address");
+
+        // Username - eighth field
         usernameLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        usernameLabel.setBounds(60, 560, 150, 40);
+        usernameLabel.setBounds(150, 560, 500, 25);
 
-        usernameTextField.setFont(new Font("Roboto", Font.BOLD, 16));
-        usernameTextField.setBounds(60, 600, 250, 40);
+        usernameTextField.setBounds(150, 585, 500, 40);
+        usernameTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        addPlaceholder(usernameTextField, "Enter username (no spaces)");
 
-        // Password
+        // Password - ninth field
         passwordLabel.setFont(new Font("Roboto", Font.BOLD, 16));
-        passwordLabel.setBounds(350, 570, 150, 20);
+        passwordLabel.setBounds(150, 630, 500, 25);
 
-        passwordTextField.setFont(new Font("Roboto", Font.BOLD, 16));
-        passwordTextField.setBounds(350, 600, 180, 40);
+        passwordTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        passwordTextField.setBounds(150, 655, 400, 40);
+        addPlaceholder(passwordTextField, "Enter password");
 
         // Password show button
-        showButton.setBounds(530, 600, 70, 40);
+        showButton.setBounds(560, 655, 90, 40);
         showButton.setForeground(new Color(28, 28, 28));
-        showButton.setBackground(Color.white);
-        showButton.setFont((new Font("Roboto", Font.PLAIN, 14)));
+        showButton.setBackground(Color.WHITE);
+        showButton.setFont(new Font("Roboto", Font.PLAIN, 14));
         showButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         showButton.setFocusable(false);
 
+        // Confirm Password - tenth field
+        confirmPasswordLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+        confirmPasswordLabel.setBounds(150, 700, 500, 25);
+
+        confirmPasswordTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
+        confirmPasswordTextField.setBounds(150, 725, 400, 40);
+        addPlaceholder(confirmPasswordTextField, "Confirm password");
+
+        // Confirm Password show button
+        showConfirmButton.setBounds(560, 725, 90, 40);
+        showConfirmButton.setForeground(new Color(28, 28, 28));
+        showConfirmButton.setBackground(Color.WHITE);
+        showConfirmButton.setFont(new Font("Roboto", Font.PLAIN, 14));
+        showConfirmButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        showConfirmButton.setFocusable(false);
+        
+
         // Register button
-        registerButton.setBounds(60, 670, 100, 40);
+        registerButton.setBounds(150, 800, 120, 45);
         registerButton.setBackground(new Color(37, 159, 222));
         registerButton.setForeground(Color.WHITE);
-        registerButton.setFont(new Font("Robto", Font.BOLD, 16));
+        registerButton.setFont(new Font("Roboto", Font.BOLD, 16));
         registerButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         registerButton.setFocusable(false);
         
         // Reset button
-        resetButton.setBounds(180, 670, 100, 40);
+        resetButton.setBounds(290, 800, 120, 45);
         resetButton.setBackground(Color.WHITE);
-        resetButton.setFont(new Font("Robto", Font.BOLD, 16));
+        resetButton.setFont(new Font("Roboto", Font.BOLD, 16));
         resetButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         resetButton.setFocusable(false);
         resetButton.setForeground(Color.BLACK);
         
         // Back button
-        backButton.setBounds(500, 670, 100, 40);
+        backButton.setBounds(530, 800, 120, 45);
         backButton.setBackground(Color.WHITE);
-        backButton.setFont(new Font("Robto", Font.BOLD, 16));
+        backButton.setFont(new Font("Roboto", Font.BOLD, 16));
         backButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         backButton.setFocusable(false);
         backButton.setForeground(Color.BLACK);
         
-        // Adding components to the frame
+        // Adding components to frame
         add(createTitle);
         add(createDesc);
         add(nameLabel);
@@ -219,21 +243,107 @@ public class RegisterView extends JFrame {
         add(otherRButton);
         add(addressLabel);
         add(addressTextArea);
-        add(contactNumLabel);
-        add(contactNumTextField);
-        add(emailLabel);
-        add(emailTextField);
-        add(registerButton);
-        add(resetButton);
-        add(backButton);
         add(usernameLabel);
         add(usernameTextField);
         add(passwordLabel);
         add(passwordTextField);
         add(showButton);
-       
+        add(confirmPasswordLabel);
+        add(confirmPasswordTextField);
+        add(showConfirmButton);
+        add(nameLabel);
+        add(nameField);
+        add(emailLabel);
+        add(emailTextField);
+        add(contactNumLabel);
+        add(contactNumTextField);
+        add(ageLabel);
+        add(ageField);
+        add(registerButton);
+        add(resetButton);
+        add(backButton);
+
+        // Prevent automatic focus on text fields
+        setFocusable(true);
+        requestFocusInWindow();
+
         setVisible(true);
         
     }
-    
+
+    // Helper method to add placeholder text to text fields
+    private void addPlaceholder(final JTextField textField, final String placeholder) {
+        textField.setText("  " + placeholder);
+        textField.setForeground(new Color(180, 180, 180));
+
+        textField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (textField.getText().equals("  " + placeholder)) {
+                    textField.setText("");
+                    textField.setForeground(Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (textField.getText().isEmpty()) {
+                    textField.setText("  " + placeholder);
+                    textField.setForeground(new Color(180, 180, 180));
+                }
+            }
+        });
+    }
+
+    // Helper method to add placeholder text to text area
+    private void addPlaceholder(final JTextArea textArea, final String placeholder) {
+        textArea.setText("  " + placeholder);
+        textArea.setForeground(new Color(180, 180, 180));
+
+        textArea.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (textArea.getText().equals("  " + placeholder)) {
+                    textArea.setText("");
+                    textArea.setForeground(Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (textArea.getText().isEmpty()) {
+                    textArea.setText("  " + placeholder);
+                    textArea.setForeground(new Color(180, 180, 180));
+                }
+            }
+        });
+    }
+
+    // Helper method to add placeholder text to password fields
+    private void addPlaceholder(final JPasswordField passwordField, final String placeholder) {
+        passwordField.setText("  " + placeholder);
+        passwordField.setForeground(new Color(180, 180, 180));
+        passwordField.setEchoChar((char) 0); // Show placeholder text
+
+        passwordField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (new String(passwordField.getPassword()).equals("  " + placeholder)) {
+                    passwordField.setText("");
+                    passwordField.setForeground(Color.BLACK);
+                    passwordField.setEchoChar('*');
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (passwordField.getPassword().length == 0) {
+                    passwordField.setText("  " + placeholder);
+                    passwordField.setForeground(new Color(180, 180, 180));
+                    passwordField.setEchoChar((char) 0);
+                }
+            }
+        });
+    }
+
 }

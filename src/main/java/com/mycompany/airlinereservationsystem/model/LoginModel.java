@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class LoginModel {
     private String username;
@@ -17,20 +19,57 @@ public class LoginModel {
         this.password = password;
     }
     
-    // Log in validation method
-    public boolean validateCredentials(String username, String password) {
-        String query = "SELECT * FROM admins WHERE admin_username = ? AND admin_password = ?";
+    // Hash password using SHA-256
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                hexString.append(String.format("%02x", b));
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return password; // Fallback to plain text if hashing fails
+        }
+    }
+
+    // Log in validation method - returns role: "admin", "passenger", or null if invalid
+    public String validateCredentials(String username, String password) {
+        String hashedPassword = hashPassword(password);
+
+        // First check admins table
+        String adminQuery = "SELECT * FROM admins WHERE admin_username = ? AND admin_password = ?";
         try (Connection connection = DriverManager.getConnection(dbUrl, dbUser, dbPass);
-             PreparedStatement statement = connection.prepareStatement(query)) {
+             PreparedStatement statement = connection.prepareStatement(adminQuery)) {
             statement.setString(1, username);
-            statement.setString(2, password);
+            statement.setString(2, hashedPassword);
 
             ResultSet resultSet = statement.executeQuery();
-            return resultSet.next(); // Returns true if a match is found
+            if (resultSet.next()) {
+                return "admin";
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return false;
+
+        // Then check passengers table (using username)
+        String passengerQuery = "SELECT * FROM passengers WHERE username = ? AND password = ?";
+        try (Connection connection = DriverManager.getConnection(dbUrl, dbUser, dbPass);
+             PreparedStatement statement = connection.prepareStatement(passengerQuery)) {
+            statement.setString(1, username);
+            statement.setString(2, hashedPassword);
+
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next()) {
+                return "passenger";
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return null; // Invalid credentials
     }
 
    

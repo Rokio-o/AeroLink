@@ -4,9 +4,13 @@ package com.mycompany.airlinereservationsystem.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class RegisterModel {
+    private String username;
     private String name;
     private int age;
     private String birthdate;
@@ -15,7 +19,8 @@ public class RegisterModel {
     private int contactNum;
     private String email;
 
-    public RegisterModel(String name, String birthdate, String gender, String address, String email, int age, int contactNum) {
+    public RegisterModel(String username, String name, String birthdate, String gender, String address, String email, int age, int contactNum) {
+        this.username = username;
         this.name = name;
         this.birthdate = birthdate;
         this.gender = gender;
@@ -37,30 +42,57 @@ public class RegisterModel {
         }
     }
 
-    public boolean registerUser(String username, String password) {
-        String sql = "INSERT INTO admins (name, age, birth_month, birth_day, birth_year, gender, address, contactNum, email, username, password) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    // Check if username already exists
+    public boolean isUsernameTaken(String username) {
+        String sql = "SELECT COUNT(*) FROM passengers WHERE username = ?";
+        try (Connection conn = getConnection()) {
+            if (conn == null) return true;
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, username);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    // Hash password using SHA-256
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                hexString.append(String.format("%02x", b));
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return password; // Fallback to plain text if hashing fails
+        }
+    }
+
+    public boolean registerUser(String password) {
+        String hashedPassword = hashPassword(password);
+        String sql = "INSERT INTO passengers (username, full_name, email, password, phone, age, birthdate, gender, address) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = getConnection()) {
             if (conn == null) return false;
 
-            String[] birthParts = birthdate.split("-"); // Format: yyyy-MM-dd
-            String year = birthParts[0];
-            String month = birthParts[1];
-            String day = birthParts[2];
-
             PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, name);
-            stmt.setInt(2, age);
-            stmt.setString(3, month);
-            stmt.setString(4, day);
-            stmt.setString(5, year);
-            stmt.setString(6, gender);
-            stmt.setString(7, address);
-            stmt.setInt(8, contactNum);
-            stmt.setString(9, email);
-            stmt.setString(10, username);
-            stmt.setString(11, password);
+            stmt.setString(1, username);
+            stmt.setString(2, name);
+            stmt.setString(3, email);
+            stmt.setString(4, hashedPassword);
+            stmt.setString(5, String.valueOf(contactNum));
+            stmt.setInt(6, age);
+            stmt.setString(7, birthdate);
+            stmt.setString(8, gender);
+            stmt.setString(9, address);
 
             int rowsInserted = stmt.executeUpdate();
             return rowsInserted > 0;
@@ -73,60 +105,68 @@ public class RegisterModel {
 
     
     // Setters
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
-    
+
     public void setBirthdate(String birthdate) {
         this.birthdate = birthdate;
     }
-    
+
     public void setGender(String gender) {
         this.gender = gender;
     }
-    
+
     public void setAddress(String address) {
         this.address = address;
     }
-    
+
     public void setEmail(String email) {
         this.email = email;
     }
-    
+
     public void setAge(int age) {
         this.age = age;
     }
-    
+
     public void setContactNum (int contactNum) {
         this.contactNum = contactNum;
     }
-    
-    
+
+
     // Getters
+    public String getUsername() {
+        return username;
+    }
+
     public String getName() {
         return name;
     }
-    
+
     public String getBirthdate() {
         return birthdate;
     }
-    
+
     public String getGender() {
         return gender;
     }
-    
+
     public String getAddress() {
         return address;
     }
-    
+
     public String getEmail() {
         return email;
     }
-    
+
     public int getAge() {
         return age;
     }
-    
+
     public int getContactNum() {
         return contactNum;
     }
