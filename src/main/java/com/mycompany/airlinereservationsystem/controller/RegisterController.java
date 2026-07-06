@@ -114,8 +114,8 @@ public class RegisterController {
                 JOptionPane.showMessageDialog(view, "Contact number must contain only numbers.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            if (contactStr.length() < 11 || contactStr.length() > 15) {
-                JOptionPane.showMessageDialog(view, "Contact number must be between 11-15 digits.", "Error", JOptionPane.ERROR_MESSAGE);
+            if (contactStr.length() != 11) {
+                JOptionPane.showMessageDialog(view, "Contact number must be exactly 11 digits.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -125,7 +125,7 @@ public class RegisterController {
             }
 
             int age = Integer.parseInt(ageStr);
-            int contactNum = Integer.parseInt(contactStr);
+            String contactNum = contactStr;
             String birthdate = year + "-" + month + "-" + day;
 
             // Pass data to the model

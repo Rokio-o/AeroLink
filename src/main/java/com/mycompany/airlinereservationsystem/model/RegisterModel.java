@@ -16,10 +16,10 @@ public class RegisterModel {
     private String birthdate;
     private String gender;
     private String address;
-    private int contactNum;
+    private String contactNum;
     private String email;
 
-    public RegisterModel(String username, String name, String birthdate, String gender, String address, String email, int age, int contactNum) {
+    public RegisterModel(String username, String name, String birthdate, String gender, String address, String email, int age, String contactNum) {
         this.username = username;
         this.name = name;
         this.birthdate = birthdate;
@@ -88,7 +88,7 @@ public class RegisterModel {
             stmt.setString(2, name);
             stmt.setString(3, email);
             stmt.setString(4, hashedPassword);
-            stmt.setString(5, String.valueOf(contactNum));
+            stmt.setString(5, contactNum);
             stmt.setInt(6, age);
             stmt.setString(7, birthdate);
             stmt.setString(8, gender);
@@ -133,7 +133,7 @@ public class RegisterModel {
         this.age = age;
     }
 
-    public void setContactNum (int contactNum) {
+    public void setContactNum(String contactNum) {
         this.contactNum = contactNum;
     }
 
@@ -167,7 +167,7 @@ public class RegisterModel {
         return age;
     }
 
-    public int getContactNum() {
+    public String getContactNum() {
         return contactNum;
     }
     

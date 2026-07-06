@@ -25,6 +25,10 @@ public class RegisterView extends JFrame {
         public JButton showConfirmButton = new JButton("Show");
         public JTextField nameField = new JTextField();
         public JTextField ageField= new JTextField();
+        {
+            ageField.setEditable(false);
+            ageField.setBackground(new Color(240, 240, 240));
+        }
         public JTextField contactNumTextField = new JTextField();
         public JTextField usernameTextField = new JTextField();
         public JTextField emailTextField = new JTextField();
@@ -84,7 +88,7 @@ public class RegisterView extends JFrame {
 
         contactNumTextField.setFont(new Font("Roboto", Font.PLAIN, 16));
         contactNumTextField.setBounds(150, 295, 240, 40);
-        addPlaceholder(contactNumTextField, "09XXXXXXXXX");
+        addPlaceholder(contactNumTextField, "09XXXXXXXXX (11 digits)");
 
         // Age - fourth field
         ageLabel.setFont(new Font("Roboto", Font.BOLD, 16));
@@ -92,7 +96,6 @@ public class RegisterView extends JFrame {
 
         ageField.setBounds(410, 295, 240, 40);
         ageField.setFont(new Font("Roboto", Font.PLAIN, 16));
-        addPlaceholder(ageField, "Age");
         
         // Birthdate
             // Combo box content
@@ -123,6 +126,17 @@ public class RegisterView extends JFrame {
         yearsDropdown.setFont(new Font("Roboto", Font.PLAIN, 16));
         yearsDropdown.setBounds(380, 365, 70, 40);
         yearsDropdown.setBackground(Color.WHITE);
+
+        // Add listeners to auto-compute age from birthdate
+        java.awt.event.ItemListener birthdateListener = new java.awt.event.ItemListener() {
+            @Override
+            public void itemStateChanged(java.awt.event.ItemEvent e) {
+                computeAge();
+            }
+        };
+        monthDropdown.addItemListener(birthdateListener);
+        dayDropdown.addItemListener(birthdateListener);
+        yearsDropdown.addItemListener(birthdateListener);
         
         
         // Gender
@@ -344,6 +358,39 @@ public class RegisterView extends JFrame {
                 }
             }
         });
+    }
+
+    // Method to compute age from birthdate
+    private void computeAge() {
+        try {
+            int day = Integer.parseInt((String) dayDropdown.getSelectedItem());
+            String monthStr = (String) monthDropdown.getSelectedItem();
+            int year = Integer.parseInt((String) yearsDropdown.getSelectedItem());
+
+            // Convert month name to number
+            java.text.DateFormatSymbols dfs = new java.text.DateFormatSymbols();
+            String[] months = dfs.getMonths();
+            int month = 0;
+            for (int i = 0; i < months.length; i++) {
+                if (months[i].equalsIgnoreCase(monthStr)) {
+                    month = i + 1;
+                    break;
+                }
+            }
+
+            // Calculate age
+            java.time.LocalDate birthdate = java.time.LocalDate.of(year, month, day);
+            java.time.LocalDate today = java.time.LocalDate.now();
+            int age = java.time.Period.between(birthdate, today).getYears();
+
+            if (age >= 0) {
+                ageField.setText(String.valueOf(age));
+            } else {
+                ageField.setText("");
+            }
+        } catch (Exception e) {
+            ageField.setText("");
+        }
     }
 
 }
