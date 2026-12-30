@@ -120,23 +120,23 @@ private void setupRightPanel() {
     
         // Method for left panel
         public void setupLeftPanel() {
-        // Logo - use fallback if image not found
+        // Logo — try classpath resource first, then relative path fallback
         ImageIcon logoImage = null;
         boolean imageLoaded = false;
-        
+
         try {
-            logoImage = new ImageIcon("images/aerolink-logo.png");
-            if (logoImage.getImageLoadStatus() == MediaTracker.COMPLETE) {
-                imageLoaded = true;
-            } else {
-                // Fallback to hardcoded path if relative path fails
-                logoImage = new ImageIcon("C:\\Users\\cess\\Desktop\\Projects\\Aerolink\\images\\aerolink-logo.png");
-                if (logoImage.getImageLoadStatus() == MediaTracker.COMPLETE) {
-                    imageLoaded = true;
-                }
+            java.net.URL imgUrl = getClass().getClassLoader().getResource("images/aerolink-logo.png");
+            if (imgUrl != null) {
+                logoImage = new ImageIcon(imgUrl);
+                imageLoaded = logoImage.getImageLoadStatus() == MediaTracker.COMPLETE;
+            }
+            if (!imageLoaded) {
+                // Relative path fallback (works when run from project root)
+                logoImage = new ImageIcon("images/aerolink-logo.png");
+                imageLoaded = logoImage.getImageLoadStatus() == MediaTracker.COMPLETE;
             }
         } catch (Exception e) {
-            // Continue to fallback
+            // Fall through to text fallback below
         }
         
         if (imageLoaded) {

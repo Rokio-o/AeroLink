@@ -1,57 +1,52 @@
 package com.mycompany.airlinereservationsystem.controller;
 
+import com.mycompany.airlinereservationsystem.model.LoginModel;
 import com.mycompany.airlinereservationsystem.view.AdminDashboardView;
+import com.mycompany.airlinereservationsystem.view.AdminReportsView;
+import com.mycompany.airlinereservationsystem.view.FlightManagementView;
 import com.mycompany.airlinereservationsystem.view.LoginView;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import com.mycompany.airlinereservationsystem.view.SeatManagementView;
 
 public class AdminDashboardController {
-    private AdminDashboardView view;
+
+    private final AdminDashboardView view;
 
     public AdminDashboardController(AdminDashboardView view) {
         this.view = view;
+        attachListeners();
+    }
 
-        // Flight Management button
-        view.flightManagementButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to Flight Management
-                javax.swing.JOptionPane.showMessageDialog(view, "Flight Management - Coming Soon!");
-            }
+    private void attachListeners() {
+
+        // Flight Management
+        view.flightManagementButton.addActionListener(e -> {
+            FlightManagementView fmv = new FlightManagementView();
+            new FlightController(fmv);
+            fmv.setVisible(true);
         });
 
-        // Seat Management button
-        view.seatManagementButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to Seat Management
-                javax.swing.JOptionPane.showMessageDialog(view, "Seat Management - Coming Soon!");
-            }
+        // Seat Management
+        view.seatManagementButton.addActionListener(e -> {
+            SeatManagementView smv = new SeatManagementView();
+            new SeatManagementController(smv);
+            smv.setVisible(true);
         });
 
-        // Reports button
-        view.reportsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to Reports
-                javax.swing.JOptionPane.showMessageDialog(view, "Reports - Coming Soon!");
-            }
+        // Reports
+        view.reportsButton.addActionListener(e -> {
+            AdminReportsView arv = new AdminReportsView();
+            new AdminReportsController(arv);
+            arv.setVisible(true);
         });
 
-        // Logout button
-        view.logoutButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                logout();
-            }
-        });
+        // Logout
+        view.logoutButton.addActionListener(e -> logout());
     }
 
     private void logout() {
         view.dispose();
         LoginView loginView = new LoginView();
-        new LoginController(new com.mycompany.airlinereservationsystem.model.LoginModel("", ""), loginView);
+        new LoginController(new LoginModel("", ""), loginView);
         loginView.setVisible(true);
     }
 }

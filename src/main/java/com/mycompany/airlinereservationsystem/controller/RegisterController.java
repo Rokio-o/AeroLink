@@ -35,15 +35,15 @@ public class RegisterController {
             String password = new String(view.passwordTextField.getPassword()).trim();
             String confirmPassword = new String(view.confirmPasswordTextField.getPassword()).trim();
 
-            // Remove placeholder text before validation
-            if (username.startsWith("  ")) username = username.substring(2);
-            if (name.startsWith("  ")) name = name.substring(2);
-            if (ageStr.startsWith("  ")) ageStr = ageStr.substring(2);
-            if (address.startsWith("  ")) address = address.substring(2);
-            if (contactStr.startsWith("  ")) contactStr = contactStr.substring(2);
-            if (email.startsWith("  ")) email = email.substring(2);
-            if (password.startsWith("  ")) password = password.substring(2);
-            if (confirmPassword.startsWith("  ")) confirmPassword = confirmPassword.substring(2);
+            // Strip placeholder prefix if still present
+            if (username.startsWith("  ")) username = username.substring(2).trim();
+            if (name.startsWith("  ")) name = name.substring(2).trim();
+            if (ageStr.startsWith("  ")) ageStr = ageStr.substring(2).trim();
+            if (address.startsWith("  ")) address = address.substring(2).trim();
+            if (contactStr.startsWith("  ")) contactStr = contactStr.substring(2).trim();
+            if (email.startsWith("  ")) email = email.substring(2).trim();
+            if (password.startsWith("  ")) password = password.substring(2).trim();
+            if (confirmPassword.startsWith("  ")) confirmPassword = confirmPassword.substring(2).trim();
 
             // Validate username
             if (username.isEmpty()) {
@@ -58,9 +58,9 @@ public class RegisterController {
                 JOptionPane.showMessageDialog(view, "Username can only contain letters, numbers, and underscores.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            
+
             // Check username uniqueness
-            RegisterModel tempModel = new RegisterModel(username, "", "", "", "", "", 0, 0);
+            RegisterModel tempModel = new RegisterModel(username, "", "", "", "", "", 0, "");
             if (tempModel.isUsernameTaken(username)) {
                 JOptionPane.showMessageDialog(view, "Username already exists. Please choose another.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -125,11 +125,10 @@ public class RegisterController {
             }
 
             int age = Integer.parseInt(ageStr);
-            String contactNum = contactStr;
-            String birthdate = year + "-" + month + "-" + day;
+            String birthdate = year + "-" + String.format("%02d", getMonthNumber(month)) + "-" + String.format("%02d", Integer.parseInt(day));
 
             // Pass data to the model
-            RegisterModel model = new RegisterModel(username, name, birthdate, gender, address, email, age, contactNum);
+            RegisterModel model = new RegisterModel(username, name, birthdate, gender, address, email, age, contactStr);
             boolean success = model.registerUser(password);
 
             if (success) {
@@ -177,7 +176,6 @@ public class RegisterController {
             }
         });
 
-
         // Reset Button
         view.resetButton.addActionListener(e -> {
             view.usernameTextField.setText("");
@@ -201,6 +199,15 @@ public class RegisterController {
                 navigateLoginView();
             }
         });
+    }
+
+    private int getMonthNumber(String monthName) {
+        String[] months = {"January","February","March","April","May","June",
+                           "July","August","September","October","November","December"};
+        for (int i = 0; i < months.length; i++) {
+            if (months[i].equalsIgnoreCase(monthName)) return i + 1;
+        }
+        return 1;
     }
 
     private void navigateLoginView() {

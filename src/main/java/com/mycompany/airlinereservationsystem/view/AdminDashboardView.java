@@ -4,55 +4,69 @@ import javax.swing.*;
 import java.awt.*;
 
 public class AdminDashboardView extends JFrame {
-    public JLabel titleLabel = new JLabel("Admin Dashboard");
-    public JButton flightManagementButton = new JButton("Flight Management");
-    public JButton seatManagementButton = new JButton("Seat Management");
-    public JButton reportsButton = new JButton("Reports");
-    public JButton logoutButton = new JButton("Logout");
+
+    public JLabel  titleLabel           = new JLabel("Admin Dashboard");
+    public JButton flightManagementButton = new JButton("✈  Flight Management");
+    public JButton seatManagementButton   = new JButton("💺  Seat Management");
+    public JButton reportsButton          = new JButton("📊  Reports");
+    public JButton logoutButton           = new JButton("⏻  Logout");
 
     public AdminDashboardView() {
-        setTitle("AeroLink - Admin Dashboard");
-        setSize(800, 600);
+        setTitle("AeroLink – Admin Dashboard");
+        setSize(800, 620);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
-        getContentPane().setBackground(new Color(37, 159, 222));
+        getContentPane().setBackground(Color.WHITE);
 
-        // Header panel
-        JPanel headerPanel = new JPanel();
-        headerPanel.setBackground(new Color(37, 159, 222));
-        headerPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
-
-        titleLabel.setFont(new Font("Roboto", Font.BOLD, 32));
-        titleLabel.setForeground(Color.WHITE);
-        headerPanel.add(titleLabel);
-
-        // Main content panel
-        JPanel contentPanel = new JPanel();
-        contentPanel.setBackground(Color.WHITE);
-        contentPanel.setLayout(new GridLayout(4, 1, 20, 20));
-        contentPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
-
-        // Style buttons
-        styleButton(flightManagementButton);
-        styleButton(seatManagementButton);
-        styleButton(reportsButton);
-        styleButton(logoutButton);
-
-        contentPanel.add(flightManagementButton);
-        contentPanel.add(seatManagementButton);
-        contentPanel.add(reportsButton);
-        contentPanel.add(logoutButton);
-
-        add(headerPanel, BorderLayout.NORTH);
-        add(contentPanel, BorderLayout.CENTER);
+        add(buildHeader(), BorderLayout.NORTH);
+        add(buildCenter(), BorderLayout.CENTER);
     }
 
-    private void styleButton(JButton button) {
-        button.setFont(new Font("Roboto", Font.BOLD, 16));
-        button.setBackground(new Color(37, 159, 222));
-        button.setForeground(Color.WHITE);
-        button.setFocusPainted(false);
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    private JPanel buildHeader() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        panel.setBackground(new Color(37, 159, 222));
+        panel.setPreferredSize(new Dimension(0, 80));
+
+        titleLabel.setFont(new Font("Roboto", Font.BOLD, 30));
+        titleLabel.setForeground(Color.WHITE);
+        panel.add(titleLabel);
+        return panel;
+    }
+
+    private JPanel buildCenter() {
+        JPanel wrapper = new JPanel(new GridBagLayout());
+        wrapper.setBackground(Color.WHITE);
+
+        JPanel grid = new JPanel(new GridLayout(2, 2, 24, 24));
+        grid.setBackground(Color.WHITE);
+        grid.setBorder(BorderFactory.createEmptyBorder(40, 60, 40, 60));
+
+        styleCard(flightManagementButton, new Color(37, 159, 222),  "Add, edit and manage flights");
+        styleCard(seatManagementButton,   new Color(255, 140, 0),   "View and manage seat maps");
+        styleCard(reportsButton,          new Color(60, 179, 113),  "Analytics, revenue and occupancy");
+        styleCard(logoutButton,           new Color(180, 60, 60),   "Sign out of AeroLink");
+
+        grid.add(flightManagementButton);
+        grid.add(seatManagementButton);
+        grid.add(reportsButton);
+        grid.add(logoutButton);
+
+        wrapper.add(grid);
+        return wrapper;
+    }
+
+    private void styleCard(JButton btn, Color bg, String tooltip) {
+        btn.setBackground(bg);
+        btn.setForeground(Color.WHITE);
+        btn.setFont(new Font("Roboto", Font.BOLD, 18));
+        btn.setFocusPainted(false);
+        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btn.setToolTipText(tooltip);
+        btn.setPreferredSize(new Dimension(240, 110));
+        btn.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(bg.darker(), 1, true),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
     }
 }

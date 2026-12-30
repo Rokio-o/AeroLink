@@ -1,57 +1,68 @@
 package com.mycompany.airlinereservationsystem.controller;
 
+import com.mycompany.airlinereservationsystem.model.LoginModel;
+import com.mycompany.airlinereservationsystem.view.FlightSearchView;
+import com.mycompany.airlinereservationsystem.view.MyBookingsView;
 import com.mycompany.airlinereservationsystem.view.PassengerDashboardView;
+import com.mycompany.airlinereservationsystem.view.PassengerProfileView;
 import com.mycompany.airlinereservationsystem.view.LoginView;
 
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class PassengerDashboardController {
-    private PassengerDashboardView view;
 
-    public PassengerDashboardController(PassengerDashboardView view) {
-        this.view = view;
+    private final PassengerDashboardView view;
+    private final int    passengerId;
+    private final String username;
 
-        // Search Flights button
-        view.searchFlightsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to Flight Search
-                javax.swing.JOptionPane.showMessageDialog(view, "Flight Search - Coming Soon!");
-            }
-        });
+    /** Primary constructor — always use this after a successful login. */
+    public PassengerDashboardController(PassengerDashboardView view,
+                                        int passengerId, String username) {
+        this.view        = view;
+        this.passengerId = passengerId;
+        this.username    = username;
 
-        // My Bookings button
-        view.myBookingsButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to My Bookings
-                javax.swing.JOptionPane.showMessageDialog(view, "My Bookings - Coming Soon!");
-            }
-        });
+        view.setWelcomeText(username);
+        attachListeners();
+    }
 
-        // Profile button
-        view.profileButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO: Navigate to Profile
-                javax.swing.JOptionPane.showMessageDialog(view, "My Profile - Coming Soon!");
-            }
-        });
+    private void attachListeners() {
 
-        // Logout button
-        view.logoutButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                logout();
-            }
-        });
+        // Search Flights
+        view.searchFlightsButton.addActionListener(e -> openFlightSearch());
+
+        // My Bookings
+        view.myBookingsButton.addActionListener(e -> openMyBookings());
+
+        // My Profile
+        view.profileButton.addActionListener(e -> openProfile());
+
+        // Logout
+        view.logoutButton.addActionListener(e -> logout());
+    }
+
+    private void openFlightSearch() {
+        FlightSearchView searchView = new FlightSearchView();
+        new FlightSearchController(searchView, passengerId, username);
+        searchView.setVisible(true);
+    }
+
+    private void openMyBookings() {
+        MyBookingsView bookingsView = new MyBookingsView();
+        new MyBookingsController(bookingsView, passengerId, username);
+        bookingsView.setVisible(true);
+    }
+
+    private void openProfile() {
+        PassengerProfileView profileView = new PassengerProfileView();
+        new PassengerProfileController(profileView, passengerId);
+        profileView.setVisible(true);
     }
 
     private void logout() {
         view.dispose();
         LoginView loginView = new LoginView();
-        new LoginController(new com.mycompany.airlinereservationsystem.model.LoginModel("", ""), loginView);
+        new LoginController(new LoginModel("", ""), loginView);
         loginView.setVisible(true);
     }
 }
